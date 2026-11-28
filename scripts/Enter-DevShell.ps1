@@ -26,7 +26,7 @@ Enter-VsDevShell -VsInstallPath $vsPath -SkipAutomaticLocation -DevCmdArguments 
 
 $llvmPath = Join-Path $vsPath 'VC\Tools\Llvm\x64\bin'
 if (Test-Path $llvmPath) {
-    $env:PATH = "$env:PATH;$llvmPath"
+    $env:PATH = "$llvmPath;$env:PATH"
 }
 
 Write-Host "Developer Environment Loaded (x64) from $vsPath" -ForegroundColor Green
