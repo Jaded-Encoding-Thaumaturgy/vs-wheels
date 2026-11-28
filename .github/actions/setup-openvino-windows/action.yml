@@ -2,7 +2,7 @@ name: Setup OpenVINO (Windows)
 description: Compiles OpenVINO from source on Windows
 inputs:
   os:
-    description: The OS runner name (e.g. windows-2025-vs2026)
+    description: The OS runner name (e.g. windows-2025)
     required: true
   openvino-tag:
     description: The Git tag or commit hash of OpenVINO to build

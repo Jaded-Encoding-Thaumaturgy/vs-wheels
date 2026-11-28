@@ -45,7 +45,7 @@ jobs:
           - name: Linux aarch64
             os: ubuntu-24.04-arm
           - name: Windows x64
-            os: windows-2025-vs2026
+            os: windows-2025
           - name: macOS x64
             os: macos-26-intel
           - name: macOS ARM64

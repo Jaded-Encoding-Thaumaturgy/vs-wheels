@@ -83,7 +83,7 @@ jobs:
             cuda-repo: rhel10/sbsa
             container: quay.io/pypa/manylinux_2_39_aarch64
           - name: Windows x64
-            os: windows-2025-vs2026
+            os: windows-2025
 
     name: Build wheels on ${{ matrix.name }}
     runs-on: ${{ matrix.os }}

@@ -42,7 +42,7 @@ jobs:
         include:
           - os: ubuntu-24.04
             name: Linux x64
-          - os: windows-2025-vs2026
+          - os: windows-2025
             name: Windows x64
           - os: macos-26-intel
             name: macOS x64

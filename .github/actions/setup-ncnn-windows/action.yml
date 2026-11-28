@@ -2,7 +2,7 @@ name: Setup NCNN (Windows)
 description: Builds NCNN for Windows
 inputs:
   os:
-    description: The OS runner name (e.g. windows-2025-vs2026)
+    description: The OS runner name (e.g. windows-2025)
     required: true
   ncnn-tag:
     description: The Git tag or commit hash of NCNN to build
