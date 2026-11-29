@@ -38,12 +38,12 @@ on:
         description: CUDA version for Linux
         type: string
         required: false
-        default: "13.4"
+        default: "13.5"
       cuda-windows:
         description: CUDA version for Windows
         type: string
         required: false
-        default: "13.4.1"
+        default: "13.5.0"
       windows-runner:
         description: Windows runner to use
         type: choice
@@ -54,8 +54,8 @@ on:
           - windows-2022
 
 env:
-  CUDA_LINUX: ${{ inputs.cuda-linux || '13.4' }}
-  CUDA_WINDOWS: ${{ inputs.cuda-windows || '13.4.1' }}
+  CUDA_LINUX: ${{ inputs.cuda-linux || '13.5' }}
+  CUDA_WINDOWS: ${{ inputs.cuda-windows || '13.5.0' }}
   PACKAGE_NAME: dfttest2_nvrtc
 
 jobs:
