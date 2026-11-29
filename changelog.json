@@ -123,6 +123,12 @@
       "version": "11.0.0",
       "release_date": "2026-09-14",
       "commit": "69984e684e778b388f18078cca18410e90ec1603"
+    },
+    "11.2.0": {
+      "package": "vapoursynth-dfttest2_gcc",
+      "version": "11.2.0",
+      "release_date": "2026-11-29",
+      "commit": "c9cd7e52f24c57c28da9e99c09415476c085d072"
     }
   },
   "vapoursynth-dfttest2_cpu": {
@@ -135,6 +141,12 @@
       "version": "11.0.0",
       "release_date": "2026-09-14",
       "commit": "69984e684e778b388f18078cca18410e90ec1603"
+    },
+    "11.2.0": {
+      "package": "vapoursynth-dfttest2_cpu",
+      "version": "11.2.0",
+      "release_date": "2026-11-29",
+      "commit": "c9cd7e52f24c57c28da9e99c09415476c085d072"
     }
   },
   "vapoursynth-dfttest2_nvrtc": {
@@ -177,6 +189,14 @@
       "cuda_linux": "13.4",
       "release_date": "2026-09-14",
       "commit": "69984e684e778b388f18078cca18410e90ec1603"
+    },
+    "11.2.0": {
+      "package": "vapoursynth-dfttest2_nvrtc",
+      "version": "11.2.0",
+      "cuda_windows": "13.5.0",
+      "cuda_linux": "13.5",
+      "release_date": "2026-11-29",
+      "commit": "5853dcf162214c0bde26b0370fac15da421b87bf"
     }
   },
   "vapoursynth-dfttest2_cuda": {
@@ -225,6 +245,14 @@
       "cuda_windows": "13.4.1",
       "release_date": "2026-09-14",
       "commit": "69984e684e778b388f18078cca18410e90ec1603"
+    },
+    "11.2.0": {
+      "package": "vapoursynth-dfttest2_cuda",
+      "version": "11.2.0",
+      "cuda_linux": "13.5",
+      "cuda_windows": "13.5.0",
+      "release_date": "2026-11-29",
+      "commit": "5853dcf162214c0bde26b0370fac15da421b87bf"
     }
   },
   "vapoursynth-dfttest2_hip": {
@@ -277,6 +305,14 @@
       "hip_windows": "7.14.1",
       "release_date": "2026-09-14",
       "commit": "69984e684e778b388f18078cca18410e90ec1603"
+    },
+    "11.2.0": {
+      "package": "vapoursynth-dfttest2_hip",
+      "version": "11.2.0",
+      "hip_linux": "7.14.1",
+      "hip_windows": "7.14.1",
+      "release_date": "2026-11-29",
+      "commit": "c9cd7e52f24c57c28da9e99c09415476c085d072"
     }
   },
   "vapoursynth-dfttest2_hiprtc": {
@@ -329,6 +365,14 @@
       "hip_windows": "7.14.1",
       "release_date": "2026-09-14",
       "commit": "69984e684e778b388f18078cca18410e90ec1603"
+    },
+    "11.2.0": {
+      "package": "vapoursynth-dfttest2_hiprtc",
+      "version": "11.2.0",
+      "hip_linux": "7.14.1",
+      "hip_windows": "7.14.1",
+      "release_date": "2026-11-29",
+      "commit": "c9cd7e52f24c57c28da9e99c09415476c085d072"
     }
   },
   "vapoursynth-ffms2": {
