@@ -99,6 +99,9 @@ Downgrade CUDA version for Linux because 13.x is segfaulting
 
 ## vapoursynth-dfttest2_cpu
 
+### Version 11.2.0 (2026-11-29)
+
+- **Commit**: [c9cd7e5](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/c9cd7e52f24c57c28da9e99c09415476c085d072)
 ### Version 11.0.0 (2026-09-14)
 
 - **Commit**: [69984e6](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/69984e684e778b388f18078cca18410e90ec1603)
@@ -109,6 +112,11 @@ Matches upstream release v10
 
 ## vapoursynth-dfttest2_cuda
 
+### Version 11.2.0 (2026-11-29)
+
+- **CUDA Linux**: 13.5
+- **CUDA Windows**: 13.5.0
+- **Commit**: [5853dcf](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/5853dcf162214c0bde26b0370fac15da421b87bf)
 ### Version 11.0.0 (2026-09-14)
 
 - **CUDA Linux**: 13.4
@@ -142,6 +150,9 @@ The cuFFT dependency is now pulled from the NVIDIA PyPI package.
 
 ## vapoursynth-dfttest2_gcc
 
+### Version 11.2.0 (2026-11-29)
+
+- **Commit**: [c9cd7e5](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/c9cd7e52f24c57c28da9e99c09415476c085d072)
 ### Version 11.0.0 (2026-09-14)
 
 - **Commit**: [69984e6](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/69984e684e778b388f18078cca18410e90ec1603)
@@ -156,6 +167,11 @@ Matches upstream release v10
 
 - **HIP Windows**: 7.1.1
 - **HIP Linux**: 7.2.2
+### Version 11.2.0 (2026-11-29)
+
+- **HIP Linux**: 7.14.1
+- **HIP Windows**: 7.14.1
+- **Commit**: [c9cd7e5](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/c9cd7e52f24c57c28da9e99c09415476c085d072)
 ### Version 11.0.0 (2026-09-14)
 
 - **HIP Linux**: 7.14.1
@@ -192,6 +208,11 @@ Matches upstream release v10
 
 - **HIP Windows**: 7.1.1
 - **HIP Linux**: 7.2.2
+### Version 11.2.0 (2026-11-29)
+
+- **HIP Linux**: 7.14.1
+- **HIP Windows**: 7.14.1
+- **Commit**: [c9cd7e5](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/c9cd7e52f24c57c28da9e99c09415476c085d072)
 ### Version 11.0.0 (2026-09-14)
 
 - **HIP Linux**: 7.14.1
@@ -228,6 +249,11 @@ Matches upstream release v10
 
 - **CUDA Windows**: 13.2.1
 - **CUDA Linux**: 13.2
+### Version 11.2.0 (2026-11-29)
+
+- **CUDA Windows**: 13.5.0
+- **CUDA Linux**: 13.5
+- **Commit**: [5853dcf](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/5853dcf162214c0bde26b0370fac15da421b87bf)
 ### Version 11.0.0 (2026-09-14)
 
 - **CUDA Windows**: 13.4.1
