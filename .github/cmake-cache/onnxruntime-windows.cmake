@@ -2,6 +2,9 @@
 
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded" CACHE STRING "Static CRT (/MT)")
 
+set(CMAKE_C_COMPILER "cl.exe" CACHE FILEPATH "")
+set(CMAKE_CXX_COMPILER "cl.exe" CACHE FILEPATH "")
+
 # ONNX / Abseil static runtime flags
 set(ONNX_USE_MSVC_STATIC_RUNTIME ON CACHE BOOL "")
 set(protobuf_MSVC_STATIC_RUNTIME ON CACHE BOOL "")

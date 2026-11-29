@@ -2,6 +2,9 @@
 
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded" CACHE STRING "Static CRT (/MT)")
 
+set(CMAKE_C_COMPILER "cl.exe" CACHE FILEPATH "")
+set(CMAKE_CXX_COMPILER "cl.exe" CACHE FILEPATH "")
+
 # Force thirdparty protobuf/abseil/ONNX to also use static CRT (/MT).
 set(protobuf_MSVC_STATIC_RUNTIME ON CACHE BOOL "")
 set(ABSL_MSVC_STATIC_RUNTIME ON CACHE BOOL "")
