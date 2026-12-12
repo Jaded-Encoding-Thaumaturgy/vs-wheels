@@ -55,17 +55,11 @@ on:
         type: string
         required: false
         default: "2026.5.1" # renovate: datasource=github-tags depName=openvinotoolkit/openvino
-      openvino-macos-x86-64-tag:
-        description: OpenVINO tag for macOS x86_64 (https://github.com/openvinotoolkit/openvino/)
-        type: string
-        required: false
-        default: "2026.5.1" # renovate: datasource=github-tags depName=openvinotoolkit/openvino
 
 env:
   OPENVINO_WINDOWS_TAG: ${{ inputs.openvino-windows-tag || '2026.5.1' }} # renovate: datasource=github-tags depName=openvinotoolkit/openvino
   OPENVINO_LINUX_TAG: ${{ inputs.openvino-linux-tag || '2026.5.1' }} # renovate: datasource=github-tags depName=openvinotoolkit/openvino
   OPENVINO_MACOS_ARM64_TAG: ${{ inputs.openvino-macos-arm64-tag || '2026.5.1' }} # renovate: datasource=github-tags depName=openvinotoolkit/openvino
-  OPENVINO_MACOS_x86_64_TAG: ${{ inputs.openvino-macos-x86-64-tag || '2026.5.1' }} # renovate: datasource=github-tags depName=openvinotoolkit/openvino
   PACKAGE_NAME: ov
 
 jobs:
@@ -83,8 +77,6 @@ jobs:
             os: windows-2025
           - name: macOS ARM64
             os: macos-15
-          - name: macOS x86_64
-            os: macos-15-intel
 
     name: Build wheels on ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
@@ -134,8 +126,9 @@ jobs:
         if: runner.os == 'macOS'
         uses: ./.github/actions/setup-openvino-macos
         with:
-          openvino-tag: ${{ runner.arch == 'ARM64' && env.OPENVINO_MACOS_ARM64_TAG || env.OPENVINO_MACOS_x86_64_TAG }}
+          openvino-tag: ${{ env.OPENVINO_MACOS_ARM64_TAG }}
           os: ${{ matrix.os }}
+
       - name: Install jq
         if: matrix.container
         run: dnf install -y jq
@@ -258,8 +251,7 @@ jobs:
             "version": "$VERSION",
             "openvino_windows": "${{ env.OPENVINO_WINDOWS_TAG }}",
             "openvino_linux": "${{ env.OPENVINO_LINUX_TAG }}",
-            "openvino_macos_arm64": "${{ env.OPENVINO_MACOS_ARM64_TAG }}",
-            "openvino_macos_intel": "${{ env.OPENVINO_MACOS_x86_64_TAG }}"
+            "openvino_macos_arm64": "${{ env.OPENVINO_MACOS_ARM64_TAG }}"
           }
           EOF
 

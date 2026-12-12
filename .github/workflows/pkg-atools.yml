@@ -46,8 +46,6 @@ jobs:
             os: ubuntu-24.04-arm
           - name: Windows x64
             os: windows-2025
-          - name: macOS x64
-            os: macos-26-intel
           - name: macOS ARM64
             os: macos-26
 
