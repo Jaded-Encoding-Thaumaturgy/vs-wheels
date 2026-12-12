@@ -40,8 +40,6 @@ jobs:
             name: Windows x64
           - os: macos-26
             name: macOS ARM64
-          - os: macos-26-intel
-            name: macOS x64
 
     name: Build wheels on ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
