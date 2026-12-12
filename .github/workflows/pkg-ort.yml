@@ -63,12 +63,12 @@ on:
         description: CUDA version for Windows (https://developer.nvidia.com/cuda-toolkit-archive)
         type: string
         required: false
-        default: "13.4.1"
+        default: "13.5.1"
       cuda-linux:
         description: CUDA version for Linux (https://developer.nvidia.com/cuda-toolkit-archive)
         type: string
         required: false
-        default: "13.4"
+        default: "13.5"
       cudnn-windows:
         description: cuDNN version for Windows (https://developer.nvidia.com/cudnn-downloads, https://developer.nvidia.com/cudnn-archive)
         type: string
@@ -84,8 +84,8 @@ env:
   ONNXRUNTIME_WINDOWS_TAG: ${{ inputs.onnxruntime-windows-tag || 'v1.32.0' }} # renovate: datasource=github-tags depName=microsoft/onnxruntime
   ONNXRUNTIME_LINUX_TAG: ${{ inputs.onnxruntime-linux-tag || 'v1.32.0' }} # renovate: datasource=github-tags depName=microsoft/onnxruntime
   ONNXRUNTIME_MACOS_TAG: ${{ inputs.onnxruntime-macos-tag || 'v1.32.0' }} # renovate: datasource=github-tags depName=microsoft/onnxruntime
-  CUDA_WINDOWS_VERSION: ${{ inputs.cuda-windows || '13.4.1' }}
-  CUDA_LINUX_VERSION: ${{ inputs.cuda-linux || '13.4' }}
+  CUDA_WINDOWS_VERSION: ${{ inputs.cuda-windows || '13.5.1' }}
+  CUDA_LINUX_VERSION: ${{ inputs.cuda-linux || '13.5' }}
   CUDNN_WINDOWS_VERSION: ${{ inputs.cudnn-windows || '9.29.0.40' }} # renovate: datasource=pypi depName=nvidia-cudnn-cu13
   CUDNN_LINUX_VERSION: ${{ inputs.cudnn-linux || '9.29.0.40' }} # renovate: datasource=pypi depName=nvidia-cudnn-cu13
   PACKAGE_NAME: ort
@@ -348,7 +348,6 @@ jobs:
         run: >-
           git submodule update --init --recursive
           vsmlrt/${{ env.PACKAGE_NAME }}/vs-mlrt
-         
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2

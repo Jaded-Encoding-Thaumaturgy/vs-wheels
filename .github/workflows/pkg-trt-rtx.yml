@@ -38,7 +38,7 @@ on:
         description: CUDA version for Windows
         type: string
         required: false
-        default: "13.4.1"
+        default: "13.4.3"
       cuda-linux:
         description: CUDA version for Linux x86_64
         type: string
@@ -61,7 +61,7 @@ on:
         default: false
 
 env:
-  CUDA_WINDOWS_VERSION: ${{ inputs.cuda-windows || '13.4.1' }}
+  CUDA_WINDOWS_VERSION: ${{ inputs.cuda-windows || '13.4.3' }}
   CUDA_LINUX_VERSION: ${{ inputs.cuda-linux|| '13.4' }}
   TENSORRT_RTX_WINDOWS_VERSION: ${{ inputs.tensorrt-rtx-windows || '1.7.1.116' }} # renovate: datasource=pypi depName=tensorrt-rtx-cu13-libs
   TENSORRT_RTX_LINUX_VERSION: ${{ inputs.tensorrt-rtx-linux || '1.7.1.116' }} # renovate: datasource=pypi depName=tensorrt-rtx-cu13-libs
@@ -183,7 +183,6 @@ jobs:
         run: >-
           git submodule update --init --recursive
           vsmlrt/${{ env.PACKAGE_NAME }}/vs-mlrt
-         
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
