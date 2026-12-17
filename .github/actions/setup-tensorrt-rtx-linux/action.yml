@@ -34,7 +34,12 @@ runs:
         fi
 
         ARCH=$(uname -m)
-        URL="https://developer.nvidia.com/downloads/trt/rtx_sdk/secure/${short_trt_rtx_ver}/TensorRT-RTX-${full_trt_rtx_ver}-Linux-${ARCH}-cuda-${cuda_ver}-Release-external.${EXT}"
+        # Download URL scheme changed starting from TensorRT RTX 1.8 GA
+        if [ "$major" -gt 1 ] || { [ "$major" -eq 1 ] && [ "$minor" -ge 8 ]; }; then
+          URL="https://developer.nvidia.com/downloads/trt/rtx_sdk/secure/${short_trt_rtx_ver}%20ga/tensorrt-rtx-${full_trt_rtx_ver}-linux-${ARCH}-cuda-${cuda_ver}-release-external.${EXT}"
+        else
+          URL="https://developer.nvidia.com/downloads/trt/rtx_sdk/secure/${short_trt_rtx_ver}/TensorRT-RTX-${full_trt_rtx_ver}-Linux-${ARCH}-cuda-${cuda_ver}-Release-external.${EXT}"
+        fi
         echo "Downloading TensorRT RTX from $URL"
         curl -L -o "trt.${EXT}" "$URL"
 
@@ -45,7 +50,7 @@ runs:
         else
           tar -xzf trt.tar.gz
         fi
-        extracted_folder=$(find . -maxdepth 1 -type d -name "TensorRT-RTX-*" | head -n 1)
+        extracted_folder=$(find . -maxdepth 1 -type d -iname "tensorrt-rtx-*" | head -n 1)
         mv "$extracted_folder" tensorrt-rtx
         rm "trt.${EXT}"
 

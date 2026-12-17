@@ -18,6 +18,8 @@ runs:
         $parts = "${{ inputs.tensorrt-rtx-version }}".Split(".")
         $fullTrtRtxVer = "$($parts[0]).$($parts[1]).$($parts[2]).$($parts[3])"
         $shortTrtRtxVer = "$($parts[0]).$($parts[1])"
+        $major = [int]$parts[0]
+        $minor = [int]$parts[1]
         $parts = "${{ inputs.cuda-version }}".Split(".")
         $cudaVer = "$($parts[0]).$($parts[1])"
 
@@ -25,7 +27,12 @@ runs:
         Write-Host "Short TRT RTX version:" $shortTrtRtxVer
         Write-Host "CUDA version:" $cudaVer
 
-        $url = "https://developer.nvidia.com/downloads/trt/rtx_sdk/secure/$shortTrtRtxVer/TensorRT-RTX-$fullTrtRtxVer-Windows-amd64-cuda-$cudaVer-Release-external.zip"
+        # Download URL scheme changed starting from TensorRT RTX 1.8 GA
+        if ($major -gt 1 -or ($major -eq 1 -and $minor -ge 8)) {
+          $url = "https://developer.nvidia.com/downloads/trt/rtx_sdk/secure/${shortTrtRtxVer}%20ga/tensorrt-rtx-$fullTrtRtxVer-windows-amd64-cuda-$cudaVer-release-external.zip"
+        } else {
+          $url = "https://developer.nvidia.com/downloads/trt/rtx_sdk/secure/$shortTrtRtxVer/TensorRT-RTX-$fullTrtRtxVer-Windows-amd64-cuda-$cudaVer-Release-external.zip"
+        }
         Write-Host "Downloading TensorRT RTX from $url"
         curl.exe -L -o trt.zip $url
 

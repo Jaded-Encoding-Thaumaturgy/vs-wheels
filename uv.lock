@@ -1142,13 +1142,13 @@ sdist = { url = "https://files.pythonhosted.org/packages/71/14/2e4d8a4b12eba8236
 
 [[package]]
 name = "tensorrt-rtx-cu13-libs"
-version = "1.7.1.116"
+version = "1.8.2.18"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/95/ba/cd44f655337d9ba9fe035c50b8baa70ce7a505db09cb7bde2a094370778e/tensorrt_rtx_cu13_libs-1.7.1.116-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:e3fd45fed001240d63304e77a2d4006319b839994237cb294b6e7ad72acaabcd", size = 95153708, upload-time = "2026-10-14T18:04:09.664Z" },
-    { url = "https://files.pythonhosted.org/packages/54/ec/9fcdef80283dd4cf09ed6f4b5992193486c0babc4507d1515958a0b07a45/tensorrt_rtx_cu13_libs-1.7.1.116-py3-none-manylinux_2_35_aarch64.whl", hash = "sha256:ec8b6cb95a8ea61e31d544dbc5039d35219b311999f92c518a3889aaae74359c", size = 90582711, upload-time = "2026-10-14T18:04:44.409Z" },
-    { url = "https://files.pythonhosted.org/packages/92/84/858ba13bccd67f2bed699e976536a041270f9a0a14a447d3cd45fc4efae3/tensorrt_rtx_cu13_libs-1.7.1.116-py3-none-win_amd64.whl", hash = "sha256:3f0bc38ffe0b755e9de672da7b9ed3c05ddfd2538160c36af2a1e0994508c940", size = 93129282, upload-time = "2026-10-14T18:05:31.417Z" },
-    { url = "https://files.pythonhosted.org/packages/48/85/c9d300dbb4d693bd89d3b9003abeb700bbca5362445c25bd626b47cfbcc5/tensorrt_rtx_cu13_libs-1.7.1.116-py3-none-win_arm64.whl", hash = "sha256:2776fc3e236ec0c0943cd95245fd26c3422123ea79a7355a4df7cde1467bd61e", size = 84998874, upload-time = "2026-10-14T18:06:22.232Z" },
+    { url = "https://files.pythonhosted.org/packages/24/50/b4ca79cceca9743dda8868e2f4fab22a4a65b2c6fc9e4d16e42c21766112/tensorrt_rtx_cu13_libs-1.8.2.18-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:0eadd646ad85452e60f48f9aff1c7a245682cd132468f502e0a2e88d45c129a7", size = 100370123, upload-time = "2026-12-17T20:36:29.19Z" },
+    { url = "https://files.pythonhosted.org/packages/05/06/5d929df9a899ff1fc17258c95f152bd3f861b9e26edb13970433797e99d9/tensorrt_rtx_cu13_libs-1.8.2.18-py3-none-manylinux_2_35_aarch64.whl", hash = "sha256:5abaebbea01d64d2557cc7d05cb49842b5cd399570e3d4c3519079ac91218c87", size = 95856773, upload-time = "2026-12-17T20:37:23.145Z" },
+    { url = "https://files.pythonhosted.org/packages/15/94/262de0fa6162e2b01cb89fdb92d539a72f1f37d8c65edb4a8f38d08a304d/tensorrt_rtx_cu13_libs-1.8.2.18-py3-none-win_amd64.whl", hash = "sha256:a098f3b91b182c9b8871d2d1e3f5ca4fb54f886234fa0501126df8958a3108c3", size = 85428647, upload-time = "2026-12-17T20:37:56.397Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/5e/0564dc9f7aa0cf68493d557b3a889ff6d7fcf5c9fe211f3db45199dd9ec1/tensorrt_rtx_cu13_libs-1.8.2.18-py3-none-win_arm64.whl", hash = "sha256:cb2daa93414b4cf2161364e9543f6aa0373bf05d93d9daa315f85df1f4fc2e5e", size = 77667636, upload-time = "2026-12-17T20:38:36.521Z" },
 ]
 
 [[package]]
@@ -1450,7 +1450,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "tensorrt-rtx-cu13-libs", specifier = "==1.7.1.116" },
+    { name = "tensorrt-rtx-cu13-libs", specifier = "==1.8.2.18" },
     { name = "vapoursynth", specifier = ">=75" },
 ]
 
