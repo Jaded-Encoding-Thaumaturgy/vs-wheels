@@ -304,6 +304,10 @@ Matches upstream release R31.
 
 ## vapoursynth-mlrt-migx
 
+### Version v17.1 (2026-12-18)
+
+- **HIP Linux**: 7.14.1
+- **Commit**: [196c21d](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/196c21df4a0d77611b7933b874508a866199d125)
 ### Version 17.0 (2026-09-14)
 
 - **HIP Linux**: 7.14.1
@@ -318,6 +322,18 @@ Matches upstream release R31.
 
 ## vapoursynth-mlrt-ncnn
 
+### Version v17.1.2 (2026-12-18)
+
+- **ONNX Windows**: v1.23.2
+- **ONNX Linux**: v1.23.2
+- **ONNX macOS**: v1.23.2
+- **NCNN Windows**: 20261020
+- **NCNN Linux**: 20261020
+- **NCNN macOS**: 20261020
+- **Vulkan Windows**: 1.4.370.0
+- **Vulkan Linux**: 1.4.370.0
+- **Vulkan macOS**: 1.4.370.0
+- **Commit**: [196c21d](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/196c21df4a0d77611b7933b874508a866199d125)
 ### Version v17.1.1 (2026-11-18)
 
 - **ONNX Windows**: v1.23.2
@@ -380,6 +396,16 @@ Matches upstream release R31.
 
 ## vapoursynth-mlrt-ort
 
+### Version v17.1.2 (2026-12-18)
+
+- **ONNX Runtime Windows**: v1.32.0
+- **ONNX Runtime Linux**: v1.32.0
+- **ONNX Runtime macOS**: v1.32.0
+- **CUDA Windows**: 13.5.1
+- **CUDA Linux**: 13.5
+- **cuDNN Windows**: 9.29.0.40
+- **cuDNN Linux**: 9.29.0.40
+- **Commit**: [196c21d](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/196c21df4a0d77611b7933b874508a866199d125)
 ### Version v17.1.1 (2026-10-19)
 
 - **ONNX Runtime Windows**: v1.31.0
@@ -464,6 +490,12 @@ CUDA and cuDNN dependencies are now pulled from the NVIDIA PyPI packages.
 
 ## vapoursynth-mlrt-ov
 
+### Version v17.1.1 (2026-12-18)
+
+- **OpenVINO Windows**: 2026.5.1
+- **OpenVINO Linux**: 2026.5.1
+- **OpenVINO macOS Arm64**: 2026.5.1
+- **Commit**: [196c21d](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/196c21df4a0d77611b7933b874508a866199d125)
 ### Version v17.1 (2026-10-19)
 
 - **OpenVINO Windows**: 2026.4.1
@@ -553,6 +585,13 @@ The TensorRT dependency is now pulled from the NVIDIA PyPI package for both Linu
 
 ## vapoursynth-mlrt-trt_rtx
 
+### Version v17.1.1 (2026-12-18)
+
+- **CUDA Windows**: 13.5.1
+- **CUDA Linux**: 13.5
+- **TensorRT RTX Windows**: 1.8.2.18
+- **TensorRT RTX Linux**: 1.8.2.18
+- **Commit**: [196c21d](https://github.com/Jaded-Encoding-Thaumaturgy/vs-wheels/commit/196c21df4a0d77611b7933b874508a866199d125)
 ### Version v17.1 (2026-10-19)
 
 - **CUDA Windows**: 13.4.1
