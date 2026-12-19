@@ -14,22 +14,28 @@ runs:
     - name: Set Variables
       id: vars
       shell: bash
+      env:
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
       run: |
         if [ "${{ runner.arch }}" = "ARM64" ]; then
           echo "arch=sbsa" >> $GITHUB_OUTPUT
         else
           echo "arch=x86_64" >> $GITHUB_OUTPUT
         fi
-        CUDA_VER="${{ inputs.cuda-version }}"
+        CUDA_VER="$INPUT_CUDA_VERSION"
         echo "cuda_major=${CUDA_VER%%.*}" >> $GITHUB_OUTPUT
 
     - name: Download cuDNN
       if: steps.cache-cudnn.outputs.cache-hit != 'true'
       shell: bash
+      env:
+        ARCH: ${{ steps.vars.outputs.arch }}
+        CUDA_MAJOR: ${{ steps.vars.outputs.cuda_major }}
+        INPUT_CUDNN_VERSION: ${{ inputs.cudnn-version }}
       run: |
-        ARCH="${{ steps.vars.outputs.arch }}"
-        VERSION="${{ inputs.cudnn-version }}"
-        CUDA_MAJOR="${{ steps.vars.outputs.cuda_major }}"
+        ARCH="$ARCH"
+        VERSION="$INPUT_CUDNN_VERSION"
+        CUDA_MAJOR="$CUDA_MAJOR"
         FILENAME="cudnn-linux-${ARCH}-${VERSION}_cuda${CUDA_MAJOR}-archive.tar.xz"
         URL="https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-${ARCH}/${FILENAME}"
 
@@ -40,8 +46,10 @@ runs:
 
     - name: Configure cuDNN Path
       shell: bash
+      env:
+        ARCH: ${{ steps.vars.outputs.arch }}
       run: |
-        CUDNN_DIR=$(ls -d cudnn-linux-${{ steps.vars.outputs.arch }}-*-archive)
+        CUDNN_DIR=$(ls -d cudnn-linux-$ARCH-*-archive)
         CUDNN_PATH=$(realpath "$CUDNN_DIR")
         echo "CUDNN_HOME=$CUDNN_PATH" >> $GITHUB_ENV
         echo "CUDNN_PATH=$CUDNN_PATH" >> $GITHUB_ENV

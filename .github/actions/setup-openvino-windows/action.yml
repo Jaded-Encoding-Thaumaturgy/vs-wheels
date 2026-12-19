@@ -20,13 +20,16 @@ runs:
     - name: Define OpenVINO cache key
       id: cache-key
       shell: pwsh
+      env:
+        INPUT_OPENVINO_TAG: ${{ inputs.openvino-tag }}
+        INPUT_OS: ${{ inputs.os }}
       run: |
         $hash = "${{ hashFiles(
           '.github/cmake-cache/openvino-base.cmake',
           '.github/cmake-cache/openvino-windows.cmake',
           '.github/cmake-cache/openvino-x64.cmake'
         ) }}"
-        "key=setup-openvino-${{ inputs.os }}-${{ inputs.openvino-tag }}-$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        "key=setup-openvino-${env:INPUT_OS}-${env:INPUT_OPENVINO_TAG}-$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
     - name: Restore OpenVINO
       id: cache-openvino

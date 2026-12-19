@@ -47,10 +47,12 @@ jobs:
 
       - name: Determine version
         id: version
+        env:
+          DISPLAY_NAME: ${{ inputs.display-name }}
         run: |
           WHEEL=$(ls dist/*.whl | head -1)
           VERSION=$(basename "$WHEEL" | sed 's/^[^-]*-\([^-]*\)-.*/\1/')
-          TAG="${{ inputs.display-name }}-v$VERSION"
+          TAG="$DISPLAY_NAME-v$VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "Detected version: $VERSION"

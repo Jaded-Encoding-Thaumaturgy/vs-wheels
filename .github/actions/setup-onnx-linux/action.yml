@@ -18,16 +18,20 @@ runs:
     - name: Define cache key
       id: cache-key
       shell: bash
+      env:
+        INPUT_ONNX_TAG: ${{ inputs.onnx-tag }}
+        INPUT_OS: ${{ inputs.os }}
+        INPUT_USE_EXTERNAL_PROTOBUF: ${{ inputs.use-external-protobuf }}
       run: |
         PROTO_MODE="custom"
-        if [ "${{ inputs.use-external-protobuf }}" = "true" ]; then
+        if [ "$INPUT_USE_EXTERNAL_PROTOBUF" = "true" ]; then
           PROTO_MODE="external"
         fi
-        OS_INPUT="${{ inputs.os }}"
+        OS_INPUT="$INPUT_OS"
         OS_SANITIZED="${OS_INPUT//\//-}"
         OS_SANITIZED="${OS_SANITIZED//:/-}"
         HASH="${{ hashFiles('.github/cmake-cache/onnx-base.cmake', '.github/cmake-cache/onnx-unix.cmake') }}"
-        echo "key=setup-onnx-${OS_SANITIZED}-${{ runner.arch }}-${{ inputs.onnx-tag }}-${HASH}-${PROTO_MODE}" >> $GITHUB_OUTPUT
+        echo "key=setup-onnx-${OS_SANITIZED}-${{ runner.arch }}-$INPUT_ONNX_TAG-${HASH}-${PROTO_MODE}" >> $GITHUB_OUTPUT
 
     - name: Restore ONNX
       id: cache-onnx
@@ -50,13 +54,15 @@ runs:
     - name: Configure ONNX
       shell: bash
       if: steps.cache-onnx.outputs.cache-hit != 'true'
+      env:
+        INPUT_USE_EXTERNAL_PROTOBUF: ${{ inputs.use-external-protobuf }}
       run: |
         CMAKE_ARGS=(
           -S onnx -B build_onnx -G Ninja -LA
           -C "$GITHUB_WORKSPACE/.github/cmake-cache/onnx-base.cmake"
           -C "$GITHUB_WORKSPACE/.github/cmake-cache/onnx-unix.cmake"
         )
-        if [ "${{ inputs.use-external-protobuf }}" = "true" ]; then
+        if [ "$INPUT_USE_EXTERNAL_PROTOBUF" = "true" ]; then
           CMAKE_ARGS+=(-D ONNX_BUILD_CUSTOM_PROTOBUF=OFF)
         fi
         cmake "${CMAKE_ARGS[@]}"

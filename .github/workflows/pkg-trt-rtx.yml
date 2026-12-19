@@ -60,6 +60,9 @@ on:
         required: false
         default: false
 
+permissions:
+  contents: read
+
 env:
   CUDA_WINDOWS_VERSION: ${{ inputs.cuda-windows || '13.5.1' }}
   CUDA_LINUX_VERSION: ${{ inputs.cuda-linux|| '13.5' }}
@@ -206,12 +209,12 @@ jobs:
           VERSION=$(uvx pkginfo dist/*.tar.gz | grep "^version:" | cut -d' ' -f2)
           cat << EOF > metadata.json
           {
-            "package": "vapoursynth-mlrt-${{ env.PACKAGE_NAME }}",
+            "package": "vapoursynth-mlrt-$PACKAGE_NAME",
             "version": "$VERSION",
-            "cuda_windows": "${{ env.CUDA_WINDOWS_VERSION }}",
-            "cuda_linux": "${{ env.CUDA_LINUX_VERSION }}",
-            "tensorrt_rtx_windows": "${{ env.TENSORRT_RTX_WINDOWS_VERSION }}",
-            "tensorrt_rtx_linux": "${{ env.TENSORRT_RTX_LINUX_VERSION }}"
+            "cuda_windows": "$CUDA_WINDOWS_VERSION",
+            "cuda_linux": "$CUDA_LINUX_VERSION",
+            "tensorrt_rtx_windows": "$TENSORRT_RTX_WINDOWS_VERSION",
+            "tensorrt_rtx_linux": "$TENSORRT_RTX_LINUX_VERSION"
           }
           EOF
 
@@ -237,12 +240,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           REPOSITORY_URL: ${{ inputs.repository == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
+          REPOSITORY: ${{ inputs.repository }}
+          RUN_ID: ${{ github.run_id }}
+          REF_NAME: ${{ github.ref_name }}
         run: >-
           gh workflow run cd-publish.yml
-          -f artifact-pattern=${{ env.PACKAGE_NAME }}-*
-          -f package=vapoursynth-mlrt-${{ env.PACKAGE_NAME }}
+          -f artifact-pattern="$PACKAGE_NAME"-*
+          -f package=vapoursynth-mlrt-"$PACKAGE_NAME"
           -f packages-dir=dist
-          -f repository=${{ inputs.repository }}
+          -f repository="$REPOSITORY"
           -f repository-url="$REPOSITORY_URL"
-          -f run-id=${{ github.run_id }}
-          --ref ${{ github.ref_name }}
+          -f run-id="$RUN_ID"
+          --ref "$REF_NAME"

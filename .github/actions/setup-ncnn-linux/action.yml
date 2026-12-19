@@ -17,12 +17,16 @@ runs:
     - name: Define cache key
       id: cache-key
       shell: bash
+      env:
+        INPUT_NCNN_TAG: ${{ inputs.ncnn-tag }}
+        INPUT_OS: ${{ inputs.os }}
+        INPUT_VULKAN_VERSION: ${{ inputs.vulkan-version }}
       run: |
-        OS_INPUT="${{ inputs.os }}"
+        OS_INPUT="$INPUT_OS"
         OS_SANITIZED="${OS_INPUT//\//-}"
         OS_SANITIZED="${OS_SANITIZED//:/-}"
         HASH="${{ hashFiles('.github/cmake-cache/ncnn-base.cmake', '.github/cmake-cache/ncnn-linux.cmake') }}"
-        echo "key=setup-ncnn-${OS_SANITIZED}-${{ runner.arch }}-${{ inputs.ncnn-tag }}-vulkan-${{ inputs.vulkan-version }}-${HASH}" >> $GITHUB_OUTPUT
+        echo "key=setup-ncnn-${OS_SANITIZED}-${{ runner.arch }}-$INPUT_NCNN_TAG-vulkan-$INPUT_VULKAN_VERSION-${HASH}" >> $GITHUB_OUTPUT
 
     - name: Restore NCNN
       id: cache-ncnn

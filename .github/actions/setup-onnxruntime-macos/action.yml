@@ -14,6 +14,9 @@ runs:
     - name: Define ONNX Runtime cache key
       id: cache-key
       shell: bash
+      env:
+        INPUT_ONNXRUNTIME_TAG: ${{ inputs.onnxruntime-tag }}
+        INPUT_OS: ${{ inputs.os }}
       run: |
         ARCH=$(uname -m)
         if [ "$ARCH" = "x86_64" ]; then
@@ -28,7 +31,7 @@ runs:
             '.github/cmake-cache/onnxruntime-macos-x86_64.cmake',
             '.github/cmake-cache/onnxruntime-macos-arm64.cmake'
           ) }}"
-        echo "key=setup-onnxruntime-${{ inputs.os }}-${ARCH}-${{ inputs.onnxruntime-tag }}-${HASH}" >> $GITHUB_OUTPUT
+        echo "key=setup-onnxruntime-$INPUT_OS-${ARCH}-$INPUT_ONNXRUNTIME_TAG-${HASH}" >> $GITHUB_OUTPUT
         echo "arch-file=$ARCH_FILE" >> $GITHUB_OUTPUT
 
     - name: Restore ONNX Runtime
@@ -50,6 +53,8 @@ runs:
     - name: Configure ONNX Runtime
       shell: bash
       if: steps.cache-onnx.outputs.cache-hit != 'true'
+      env:
+        ARCH_FILE: ${{ steps.cache-key.outputs.arch-file }}
       run: |
         CMAKE_ARGS=(
           -S onnxruntime/cmake
@@ -61,8 +66,8 @@ runs:
           -C "$GITHUB_WORKSPACE/.github/cmake-cache/onnxruntime-macos.cmake"
         )
 
-        if [ -n "${{ steps.cache-key.outputs.arch-file }}" ]; then
-          CMAKE_ARGS+=(-C "$GITHUB_WORKSPACE/${{ steps.cache-key.outputs.arch-file }}")
+        if [ -n "$ARCH_FILE" ]; then
+          CMAKE_ARGS+=(-C "$GITHUB_WORKSPACE/$ARCH_FILE")
         fi
 
         cmake "${CMAKE_ARGS[@]}"

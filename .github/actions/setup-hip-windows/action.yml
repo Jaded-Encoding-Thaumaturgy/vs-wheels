@@ -27,16 +27,20 @@ runs:
     - name: Download TheRock SDK
       if: steps.cache-hip.outputs.cache-hit != 'true'
       shell: pwsh
+      env:
+        INPUT_HIP_VERSION: ${{ inputs.hip-version }}
       run: |
-        $archive = "therock-dist-windows-multiarch-${{ inputs.hip-version }}.tar.gz"
+        $archive = "therock-dist-windows-multiarch-${env:INPUT_HIP_VERSION}.tar.gz"
         $archivePath = Join-Path $env:RUNNER_TEMP $archive
         curl.exe --fail --location --retry 3 --output $archivePath "https://repo.amd.com/rocm/tarball-multi-arch/$archive"
 
     - name: Extract TheRock SDK
       if: steps.cache-hip.outputs.cache-hit != 'true'
       shell: pwsh
+      env:
+        INPUT_HIP_VERSION: ${{ inputs.hip-version }}
       run: |
-        $archive = "therock-dist-windows-multiarch-${{ inputs.hip-version }}.tar.gz"
+        $archive = "therock-dist-windows-multiarch-${env:INPUT_HIP_VERSION}.tar.gz"
         $archivePath = Join-Path $env:RUNNER_TEMP $archive
         New-Item -ItemType Directory -Path 'C:\TheRock\build' -Force | Out-Null
         tar.exe -xzf $archivePath -C 'C:\TheRock\build' --strip-components=1

@@ -22,15 +22,14 @@ runs:
     - name: Define cache key
       id: cache-key
       shell: pwsh
+      env:
+        INPUT_MSVC_RUNTIME: ${{ inputs.msvc-runtime }}
+        INPUT_USE_EXTERNAL_PROTOBUF: ${{ inputs.use-external-protobuf }}
+        CACHE_KEY: ${{ format('setup-onnx-{0}-{1}-{2}', inputs.os, inputs.onnx-tag, hashFiles('.github/cmake-cache/onnx-base.cmake', '.github/cmake-cache/onnx-windows.cmake')) }}
       run: |
-        $protoMode = if ("${{ inputs.use-external-protobuf }}" -eq "true") { "external" } else { "custom" }
-        $runtimePart = if ("${{ inputs.msvc-runtime }}" -ne "") { "${{ inputs.msvc-runtime }}" } else { "default" }
-        "key=${{ format(
-          'setup-onnx-{0}-{1}-{2}',
-          inputs.os,
-          inputs.onnx-tag,
-          hashFiles('.github/cmake-cache/onnx-base.cmake', '.github/cmake-cache/onnx-windows.cmake')
-        ) }}-$runtimePart-$protoMode" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        $protoMode = if ("${env:INPUT_USE_EXTERNAL_PROTOBUF}" -eq "true") { "external" } else { "custom" }
+        $runtimePart = if ("${env:INPUT_MSVC_RUNTIME}" -ne "") { "${env:INPUT_MSVC_RUNTIME}" } else { "default" }
+        "key=${env:CACHE_KEY}-$runtimePart-$protoMode" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
     - name: Restore ONNX
       id: cache-onnx
@@ -53,17 +52,20 @@ runs:
     - name: Configure ONNX
       shell: pwsh
       if: steps.cache-onnx.outputs.cache-hit != 'true'
+      env:
+        INPUT_MSVC_RUNTIME: ${{ inputs.msvc-runtime }}
+        INPUT_USE_EXTERNAL_PROTOBUF: ${{ inputs.use-external-protobuf }}
       run: |
         $cmakeArgs = @(
           "-S", "onnx", "-B", "build_onnx", "-G", "Ninja", "-LA",
           "-C", "$env:GITHUB_WORKSPACE\.github\cmake-cache\onnx-base.cmake",
           "-C", "$env:GITHUB_WORKSPACE\.github\cmake-cache\onnx-windows.cmake"
         )
-        if ("${{ inputs.use-external-protobuf }}" -eq "true") {
+        if ("${env:INPUT_USE_EXTERNAL_PROTOBUF}" -eq "true") {
           $cmakeArgs += "-DONNX_BUILD_CUSTOM_PROTOBUF=OFF"
         }
-        if ("${{ inputs.msvc-runtime }}" -ne "") {
-          $cmakeArgs += "-D", "CMAKE_MSVC_RUNTIME_LIBRARY=${{ inputs.msvc-runtime }}"
+        if ("${env:INPUT_MSVC_RUNTIME}" -ne "") {
+          $cmakeArgs += "-D", "CMAKE_MSVC_RUNTIME_LIBRARY=${env:INPUT_MSVC_RUNTIME}"
           $cmakeArgs += "-D", "ONNX_USE_MSVC_STATIC_RUNTIME=OFF"
           $cmakeArgs += "-D", "protobuf_MSVC_STATIC_RUNTIME=OFF"
           $cmakeArgs += "-D", "ABSL_MSVC_STATIC_RUNTIME=OFF"

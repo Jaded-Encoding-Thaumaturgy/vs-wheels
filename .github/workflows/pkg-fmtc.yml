@@ -23,6 +23,9 @@ on:
         type: string
         required: false
 
+permissions:
+  contents: read
+
 env:
   PACKAGE_NAME: fmtc
 

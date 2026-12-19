@@ -1,0 +1,11 @@
+rules:
+  self-repository:
+    disable: true
+  artipacked:
+    disable: true
+  unpinned-images:
+    disable: true
+  superfluous-actions:
+    disable: true
+  github-env:
+    disable: true

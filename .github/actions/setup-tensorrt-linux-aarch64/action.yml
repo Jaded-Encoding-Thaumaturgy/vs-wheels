@@ -22,10 +22,16 @@ runs:
   steps:
     - name: Setup TensorRT (Linux)
       shell: bash
+      env:
+        INPUT_CUDA_COMPONENTS: ${{ inputs.cuda-components }}
+        INPUT_CUDA_REPO: ${{ inputs.cuda-repo }}
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
+        INPUT_TENSORRT_COMPONENTS: ${{ inputs.tensorrt-components }}
+        INPUT_TENSORRT_VERSION: ${{ inputs.tensorrt-version }}
       run: |
-        TRT_VER="${{ inputs.tensorrt-version }}"
-        CUDA_VER="${{ inputs.cuda-version }}"
-        CUDA_REPO="${{ inputs.cuda-repo }}"
+        TRT_VER="$INPUT_TENSORRT_VERSION"
+        CUDA_VER="$INPUT_CUDA_VERSION"
+        CUDA_REPO="$INPUT_CUDA_REPO"
         CUDA_REPO_DIST="${CUDA_REPO%%/*}"
 
         wget https://developer.download.nvidia.com/compute/cuda/repos/${CUDA_REPO}/cuda-keyring_1.1-1_all.deb
@@ -35,14 +41,14 @@ runs:
         # Generate PKG_LIST for CUDA and TensorRT
         PKG_LIST=""
         CUDA_DASH=${CUDA_VER//./-}
-        IFS=', ' read -ra CUDA_ADDR <<< "${{ inputs.cuda-components }}"
+        IFS=', ' read -ra CUDA_ADDR <<< "$INPUT_CUDA_COMPONENTS"
         for comp in "${CUDA_ADDR[@]}"; do
           if [ -n "$comp" ]; then
             PKG_LIST="$PKG_LIST $comp-$CUDA_DASH"
           fi
         done
 
-        IFS=', ' read -ra TRT_ADDR <<< "${{ inputs.tensorrt-components }}"
+        IFS=', ' read -ra TRT_ADDR <<< "$INPUT_TENSORRT_COMPONENTS"
         for comp in "${TRT_ADDR[@]}"; do
           if [ -n "$comp" ]; then
             PKG_LIST="$PKG_LIST $comp=$TRT_VER"

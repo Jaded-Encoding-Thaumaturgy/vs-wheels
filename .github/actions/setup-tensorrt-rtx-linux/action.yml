@@ -13,9 +13,12 @@ runs:
   steps:
     - name: Download TensorRT RTX
       shell: bash
+      env:
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
+        INPUT_TENSORRT_RTX_VERSION: ${{ inputs.tensorrt-rtx-version }}
       run: |
-        TRT_RTX_VER="${{ inputs.tensorrt-rtx-version }}"
-        CUDA_VER="${{ inputs.cuda-version }}"
+        TRT_RTX_VER="$INPUT_TENSORRT_RTX_VERSION"
+        CUDA_VER="$INPUT_CUDA_VERSION"
 
         IFS='.' read -ra trt_parts <<< "$TRT_RTX_VER"
         full_trt_rtx_ver="$TRT_RTX_VER"

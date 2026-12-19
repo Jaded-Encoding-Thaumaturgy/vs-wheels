@@ -19,14 +19,10 @@ runs:
       id: cache-key
       if: inputs.cache != 'false'
       shell: bash
+      env:
+        CACHE_KEY: ${{ format('setup-cudnn-{0}-{1}-{2}-{3}', runner.os, runner.arch, inputs.cudnn-version, inputs.cuda-version) }}
       run: |
-        echo "key=${{ format(
-          'setup-cudnn-{0}-{1}-{2}-{3}',
-          runner.os,
-          runner.arch,
-          inputs.cudnn-version,
-          inputs.cuda-version
-        ) }}" >> $GITHUB_OUTPUT
+        echo "key=$CACHE_KEY" >> $GITHUB_OUTPUT
 
     - name: Restore cuDNN
       id: cache-cudnn
@@ -39,9 +35,12 @@ runs:
     - name: Download cuDNN
       if: steps.cache-cudnn.outputs.cache-hit != 'true'
       shell: pwsh
+      env:
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
+        INPUT_CUDNN_VERSION: ${{ inputs.cudnn-version }}
       run: |
         curl.exe -LJ -o cudnn.zip `
-          https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/windows-x86_64/cudnn-windows-x86_64-${{ inputs.cudnn-version }}_cuda${{ inputs.cuda-version }}-archive.zip
+          https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/windows-x86_64/cudnn-windows-x86_64-${env:INPUT_CUDNN_VERSION}_cuda${env:INPUT_CUDA_VERSION}-archive.zip
         Expand-Archive -LiteralPath cudnn.zip -DestinationPath . -Force
 
     - name: Save cuDNN

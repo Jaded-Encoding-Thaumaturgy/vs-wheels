@@ -85,6 +85,9 @@ on:
         required: false
         default: "1.4.370.0" # renovate: datasource=custom.vulkan-sdk-mac depName=vulkan-mac versioning=loose
 
+permissions:
+  contents: read
+
 env:
   ONNX_WINDOWS_TAG: ${{ inputs.onnx-windows-tag || 'v1.24.0' }} # renovate: datasource=github-tags depName=onnx/onnx
   ONNX_LINUX_TAG: ${{ inputs.onnx-linux-tag || 'v1.24.0' }} # renovate: datasource=github-tags depName=onnx/onnx
@@ -252,17 +255,17 @@ jobs:
           VERSION=$(uvx pkginfo dist/*.tar.gz | grep "^version:" | cut -d' ' -f2)
           cat << EOF > metadata.json
           {
-            "package": "vapoursynth-mlrt-${{ env.PACKAGE_NAME }}",
+            "package": "vapoursynth-mlrt-$PACKAGE_NAME",
             "version": "$VERSION",
-            "onnx_windows": "${{ env.ONNX_WINDOWS_TAG }}",
-            "onnx_linux": "${{ env.ONNX_LINUX_TAG }}",
-            "onnx_macos": "${{ env.ONNX_MACOS_TAG }}",
-            "ncnn_windows": "${{ env.NCNN_WINDOWS_TAG }}",
-            "ncnn_linux": "${{ env.NCNN_LINUX_TAG }}",
-            "ncnn_macos": "${{ env.NCNN_MACOS_TAG }}",
-            "vulkan_windows": "${{ env.VULKAN_WINDOWS_VERSION }}",
-            "vulkan_linux": "${{ env.VULKAN_LINUX_VERSION }}",
-            "vulkan_macos": "${{ env.VULKAN_MACOS_VERSION }}"
+            "onnx_windows": "$ONNX_WINDOWS_TAG",
+            "onnx_linux": "$ONNX_LINUX_TAG",
+            "onnx_macos": "$ONNX_MACOS_TAG",
+            "ncnn_windows": "$NCNN_WINDOWS_TAG",
+            "ncnn_linux": "$NCNN_LINUX_TAG",
+            "ncnn_macos": "$NCNN_MACOS_TAG",
+            "vulkan_windows": "$VULKAN_WINDOWS_VERSION",
+            "vulkan_linux": "$VULKAN_LINUX_VERSION",
+            "vulkan_macos": "$VULKAN_MACOS_VERSION"
           }
           EOF
 
@@ -288,12 +291,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           REPOSITORY_URL: ${{ inputs.repository == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
+          REPOSITORY: ${{ inputs.repository }}
+          RUN_ID: ${{ github.run_id }}
+          REF_NAME: ${{ github.ref_name }}
         run: >-
           gh workflow run cd-publish.yml
-          -f artifact-pattern=${{ env.PACKAGE_NAME }}-*
-          -f package=vapoursynth-mlrt-${{ env.PACKAGE_NAME }}
+          -f artifact-pattern="$PACKAGE_NAME"-*
+          -f package=vapoursynth-mlrt-"$PACKAGE_NAME"
           -f packages-dir=dist
-          -f repository=${{ inputs.repository }}
+          -f repository="$REPOSITORY"
           -f repository-url="$REPOSITORY_URL"
-          -f run-id=${{ github.run_id }}
-          --ref ${{ github.ref_name }}
+          -f run-id="$RUN_ID"
+          --ref "$REF_NAME"

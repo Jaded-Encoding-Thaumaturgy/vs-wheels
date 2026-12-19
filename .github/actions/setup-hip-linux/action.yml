@@ -20,11 +20,16 @@ runs:
   steps:
     - name: Install ROCm Core SDK
       shell: bash
+      env:
+        INPUT_HIP_COMPONENTS: ${{ inputs.hip-components }}
+        INPUT_HIP_VERSION: ${{ inputs.hip-version }}
+        INPUT_INSTALL_MIGRAPHX: ${{ inputs.install-migraphx }}
+        INPUT_ROCM_COMPONENTS: ${{ inputs.rocm-components }}
       run: |
         dnf install -y dnf-plugins-core
         tee /etc/yum.repos.d/rocm.repo > /dev/null <<EOF
         [rocm]
-        name=ROCm ${{ inputs.hip-version }}
+        name=ROCm $INPUT_HIP_VERSION
         baseurl=https://repo.amd.com/rocm/packages-multi-arch/rhel8/x86_64
         enabled=1
         gpgcheck=1
@@ -33,16 +38,16 @@ runs:
         EOF
         dnf clean all
 
-        rocm_series="${{ inputs.hip-version }}"
+        rocm_series="$INPUT_HIP_VERSION"
         rocm_series="${rocm_series%.*}"
-        IFS=',' read -r -a rocm_components <<< "${{ inputs.rocm-components }}"
+        IFS=',' read -r -a rocm_components <<< "$INPUT_ROCM_COMPONENTS"
         rocm_packages=()
         for component in "${rocm_components[@]}"; do
           rocm_packages+=("amdrocm-${component}${rocm_series}")
         done
-        dnf -y install "${rocm_packages[@]}" $(echo "${{ inputs.hip-components }}" | tr ',' ' ')
+        dnf -y install "${rocm_packages[@]}" $(echo "$INPUT_HIP_COMPONENTS" | tr ',' ' ')
 
-        if [ "${{ inputs.install-migraphx }}" = "true" ]; then
+        if [ "$INPUT_INSTALL_MIGRAPHX" = "true" ]; then
           tee /etc/yum.repos.d/rocm-migraphx.repo > /dev/null <<'EOF'
         [rocm-migraphx]
         name=ROCm Extras - MIGraphX
@@ -58,8 +63,10 @@ runs:
 
     - name: Configure HIP Path
       shell: bash
+      env:
+        INPUT_HIP_VERSION: ${{ inputs.hip-version }}
       run: |
-        rocm_series="${{ inputs.hip-version }}"
+        rocm_series="$INPUT_HIP_VERSION"
         rocm_series="${rocm_series%.*}"
         AMDCLANG_PATH=$(rpm -ql "amdrocm-llvm${rocm_series}" | grep '/bin/amdclang$' | head -n 1)
         if [ -z "$AMDCLANG_PATH" ]; then

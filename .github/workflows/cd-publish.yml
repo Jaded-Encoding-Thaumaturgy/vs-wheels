@@ -60,7 +60,9 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Remove metadata.json
-        run: rm -f "${{ inputs.packages-dir }}/metadata.json"
+        env:
+          PACKAGES_DIR: ${{ inputs.packages-dir }}
+        run: rm -f "$PACKAGES_DIR/metadata.json"
 
       - name: Publish distributions
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

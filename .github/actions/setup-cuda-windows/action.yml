@@ -21,8 +21,11 @@ runs:
   steps:
     - name: Configure CUDA Path (Windows)
       shell: pwsh
+      env:
+        INPUT_CUDA_COMPONENTS: ${{ inputs.cuda-components }}
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
       run: |
-        $cudaVersion = "${{ inputs.cuda-version }}"
+        $cudaVersion = "${env:INPUT_CUDA_VERSION}"
         $cudaShort = $cudaVersion -replace '\.\d+$', ''
         $cudaPath = "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v$cudaShort"
 
@@ -30,7 +33,7 @@ runs:
         "CUDA_VERSION_WINDOWS=$cudaVersion" | Out-File -FilePath $env:GITHUB_ENV -Append
         "CUDA_VERSION_WINDOWS_SHORT=$cudaShort" | Out-File -FilePath $env:GITHUB_ENV -Append
 
-        $componentsSafe = "${{ inputs.cuda-components }}" -replace ',', '-' -replace ' ', ''
+        $componentsSafe = "${env:INPUT_CUDA_COMPONENTS}" -replace ',', '-' -replace ' ', ''
 
         "CUDA_COMPONENTS=$componentsSafe" | Out-File -FilePath $env:GITHUB_ENV -Append
         "CUDAToolkit_ROOT=$cudaPath" | Out-File -FilePath $env:GITHUB_ENV -Append
@@ -46,10 +49,13 @@ runs:
     - name: Setup CUDA (Windows)
       if: steps.cache-cuda.outputs.cache-hit != 'true'
       shell: pwsh
+      env:
+        INPUT_CUDA_COMPONENTS: ${{ inputs.cuda-components }}
+        INPUT_PREVIEW_LINK: ${{ inputs.preview-link }}
       run: |
         $cudaVersion = $env:CUDA_VERSION_WINDOWS
         $cudaShort = $env:CUDA_VERSION_WINDOWS_SHORT
-        if ("${{ inputs.preview-link }}" -eq "true") {
+        if ("${env:INPUT_PREVIEW_LINK}" -eq "true") {
           $url = "https://packages.nvidia.com/prerelease/cuda/$cudaVersion/local_installers/cuda_${cudaVersion}_windows_x86_64.exe"
         } elseif ([version]$cudaVersion -ge [version]"13.4") {
           $url = "https://developer.download.nvidia.com/compute/cuda/$cudaVersion/network_installers/cuda_${cudaVersion}_windows_x86_64_network.exe"
@@ -58,7 +64,7 @@ runs:
         }
         Write-Host "Downloading CUDA from $url"
         curl.exe -s -o cuda_installer.exe -L $url
-        $components = "${{ inputs.cuda-components }}".Split(',') | ForEach-Object { $_.Trim() }
+        $components = "${env:INPUT_CUDA_COMPONENTS}".Split(',') | ForEach-Object { $_.Trim() }
         $installArgs = @("-s")
         foreach ($comp in $components) {
             $installArgs += "${comp}_$cudaShort"

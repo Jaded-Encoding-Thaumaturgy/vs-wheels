@@ -17,14 +17,10 @@ runs:
     - name: Define cache key
       id: cache-key
       shell: pwsh
+      env:
+        CACHE_KEY: ${{ format('setup-ncnn-{0}-{1}-vulkan-{2}-{3}', inputs.os, inputs.ncnn-tag, inputs.vulkan-version, hashFiles('.github/cmake-cache/ncnn-base.cmake', '.github/cmake-cache/ncnn-windows.cmake')) }}
       run: |
-        "key=${{ format(
-          'setup-ncnn-{0}-{1}-vulkan-{2}-{3}',
-          inputs.os,
-          inputs.ncnn-tag,
-          inputs.vulkan-version,
-          hashFiles('.github/cmake-cache/ncnn-base.cmake', '.github/cmake-cache/ncnn-windows.cmake')
-        ) }}" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        "key=${env:CACHE_KEY}" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
     - name: Restore NCNN
       id: cache-ncnn

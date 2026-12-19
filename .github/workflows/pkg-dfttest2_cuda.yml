@@ -52,6 +52,9 @@ on:
         options:
           - windows-2025
 
+permissions:
+  contents: read
+
 env:
   CUDA_LINUX: ${{ inputs.cuda-linux || '13.5' }}
   CUDA_WINDOWS: ${{ inputs.cuda-windows || '13.5.1' }}
@@ -196,10 +199,10 @@ jobs:
           VERSION=$(uvx pkginfo dist/*.tar.gz | grep "^version:" | cut -d' ' -f2)
           cat << EOF > metadata.json
           {
-            "package": "vapoursynth-${{ env.PACKAGE_NAME }}",
+            "package": "vapoursynth-$PACKAGE_NAME",
             "version": "$VERSION",
-            "cuda_linux": "${{ env.CUDA_LINUX }}",
-            "cuda_windows": "${{ env.CUDA_WINDOWS }}"
+            "cuda_linux": "$CUDA_LINUX",
+            "cuda_windows": "$CUDA_WINDOWS"
           }
           EOF
 
@@ -225,12 +228,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           REPOSITORY_URL: ${{ inputs.repository == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
+          REPOSITORY: ${{ inputs.repository }}
+          RUN_ID: ${{ github.run_id }}
+          REF_NAME: ${{ github.ref_name }}
         run: >-
           gh workflow run cd-publish.yml
-          -f artifact-pattern=${{ env.PACKAGE_NAME }}-*
-          -f package=vapoursynth-${{ env.PACKAGE_NAME }}
+          -f artifact-pattern="$PACKAGE_NAME"-*
+          -f package=vapoursynth-"$PACKAGE_NAME"
           -f packages-dir=dist
-          -f repository=${{ inputs.repository }}
+          -f repository="$REPOSITORY"
           -f repository-url="$REPOSITORY_URL"
-          -f run-id=${{ github.run_id }}
-          --ref ${{ github.ref_name }}
+          -f run-id="$RUN_ID"
+          --ref "$REF_NAME"

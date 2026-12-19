@@ -35,17 +35,23 @@ runs:
     - name: Define ONNX Runtime cache key
       id: cache-key
       shell: pwsh
+      env:
+        INPUT_BUILD_CUDA: ${{ inputs.build-cuda }}
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
+        INPUT_CUDNN_VERSION: ${{ inputs.cudnn-version }}
+        INPUT_ONNXRUNTIME_TAG: ${{ inputs.onnxruntime-tag }}
+        INPUT_OS: ${{ inputs.os }}
       run: |
-        $cudaPart = if ("${{ inputs.build-cuda }}" -eq "true") {
-          $part = "cuda-${{ inputs.cuda-version }}"
-          if ("${{ inputs.cudnn-version }}") {
-            $part += "-cudnn-${{ inputs.cudnn-version }}"
+        $cudaPart = if ("${env:INPUT_BUILD_CUDA}" -eq "true") {
+          $part = "cuda-${env:INPUT_CUDA_VERSION}"
+          if ("${env:INPUT_CUDNN_VERSION}") {
+            $part += "-cudnn-${env:INPUT_CUDNN_VERSION}"
           }
           $part
         } else {
           "cpu"
         }
-        $hash = if ("${{ inputs.build-cuda }}" -eq "true") {
+        $hash = if ("${env:INPUT_BUILD_CUDA}" -eq "true") {
           "${{ hashFiles(
             '.github/cmake-cache/onnxruntime-base.cmake',
             '.github/cmake-cache/onnxruntime-windows.cmake',
@@ -59,7 +65,7 @@ runs:
             '.github/cmake-cache/onnxruntime-x64.cmake'
           ) }}"
         }
-        "key=setup-onnxruntime-${{ inputs.os }}-${{ inputs.onnxruntime-tag }}-$cudaPart-$hash" `
+        "key=setup-onnxruntime-${env:INPUT_OS}-${env:INPUT_ONNXRUNTIME_TAG}-$cudaPart-$hash" `
           | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
     - name: Restore ONNX Runtime
@@ -130,8 +136,10 @@ runs:
       id: parse-cuda
       if: inputs.build-cuda == 'true'
       shell: pwsh
+      env:
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
       run: |
-        $fullVersion = "${{ inputs.cuda-version }}"
+        $fullVersion = "${env:INPUT_CUDA_VERSION}"
         $majorVersion = $fullVersion.Split('.')[0]
         echo "major=$majorVersion" >> $env:GITHUB_OUTPUT
 
@@ -190,6 +198,8 @@ runs:
     - name: Configure ONNX Runtime
       shell: pwsh
       if: steps.cache-onnx.outputs.cache-hit != 'true'
+      env:
+        INPUT_BUILD_CUDA: ${{ inputs.build-cuda }}
       run: |
         $cmakeArgs = @(
           "-S", "onnxruntime/cmake",
@@ -202,7 +212,7 @@ runs:
           "-C", "$env:GITHUB_WORKSPACE/.github/cmake-cache/onnxruntime-x64.cmake"
         )
 
-        if ("${{ inputs.build-cuda }}" -eq "true") {
+        if ("${env:INPUT_BUILD_CUDA}" -eq "true") {
           $cmakeArgs += "-C", "$env:GITHUB_WORKSPACE/.github/cmake-cache/onnxruntime-cuda.cmake"
           $cmakeArgs += "-D", "onnxruntime_CUDA_HOME=$env:CUDA_PATH"
           $cmakeArgs += "-D", "onnxruntime_CUDNN_HOME=$env:CUDNN_HOME"

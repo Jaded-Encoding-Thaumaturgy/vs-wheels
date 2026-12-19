@@ -21,20 +21,25 @@ runs:
   steps:
     - name: Setup CUDA (Linux)
       shell: bash
+      env:
+        INPUT_CUDA_COMPONENTS: ${{ inputs.cuda-components }}
+        INPUT_CUDA_REPO: ${{ inputs.cuda-repo }}
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
+        INPUT_PREVIEW_LINK: ${{ inputs.preview-link }}
       run: |
-        CUDA_VER="${{ inputs.cuda-version }}"
-        CUDA_REPO="${{ inputs.cuda-repo }}"
+        CUDA_VER="$INPUT_CUDA_VERSION"
+        CUDA_REPO="$INPUT_CUDA_REPO"
         CUDA_DASH=${CUDA_VER//./-}
         CUDA_REPO_ARR=(${CUDA_REPO//// })
         CUDA_REPO_VER=${CUDA_REPO_ARR[0]}
         dnf install -y 'dnf-command(config-manager)'
-        if [ "${{ inputs.preview-link }}" = "true" ]; then
+        if [ "$INPUT_PREVIEW_LINK" = "true" ]; then
           rpm -i https://packages.nvidia.com/${CUDA_REPO_VER#rh}/nvidia-preview-keyring.rpm
         else
           dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/${CUDA_REPO}/cuda-${CUDA_REPO_VER}.repo
         fi
         dnf clean all
-        IFS=', ' read -ra ADDR <<< "${{ inputs.cuda-components }}"
+        IFS=', ' read -ra ADDR <<< "$INPUT_CUDA_COMPONENTS"
         PKG_LIST=""
         for comp in "${ADDR[@]}"; do
           if [ -n "$comp" ]; then
@@ -47,8 +52,10 @@ runs:
 
     - name: Prepare CUDA stubs (Linux)
       shell: bash
+      env:
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
       run: |
-        STUB_DIRS=$(find /usr/local/cuda-${{ inputs.cuda-version }} -name stubs -type d)
+        STUB_DIRS=$(find /usr/local/cuda-$INPUT_CUDA_VERSION -name stubs -type d)
         for dir in $STUB_DIRS; do
           ln -sf $dir/libcuda.so /usr/lib64/libcuda.so
           ln -sf $dir/libcuda.so /usr/lib64/libcuda.so.1

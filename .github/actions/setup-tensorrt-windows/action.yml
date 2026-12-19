@@ -32,11 +32,14 @@ runs:
     - name: Download TensorRT
       if: steps.cache-trt.outputs.cache-hit != 'true'
       shell: pwsh
+      env:
+        INPUT_CUDA_VERSION: ${{ inputs.cuda-version }}
+        INPUT_TENSORRT_VERSION: ${{ inputs.tensorrt-version }}
       run: |
-        $parts_trt = "${{ inputs.tensorrt-version }}".Split(".")
+        $parts_trt = "${env:INPUT_TENSORRT_VERSION}".Split(".")
         $fullTrtVer = "$($parts_trt[0]).$($parts_trt[1]).$($parts_trt[2]).$($parts_trt[3])"
         $shortTrtVer = "$($parts_trt[0]).$($parts_trt[1]).$($parts_trt[2])"
-        $parts_cuda = "${{ inputs.cuda-version }}".Split(".")
+        $parts_cuda = "${env:INPUT_CUDA_VERSION}".Split(".")
         $cudaVer = "$($parts_cuda[0]).$($parts_cuda[1])"
 
         Write-Host "Full TRT version:" $fullTrtVer
