@@ -99,13 +99,13 @@ jobs:
           enable-cache: false
 
       - name: Build sdist
-        run: uv build --sdist --package vapoursynth-fmtconv
+        run: uv build --sdist --package vapoursynth-fmtc
         env:
           SETUPTOOLS_SCM_PRETEND_VERSION: ${{ inputs.version }}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: fmtconv-sdist
+          name: fmtc-sdist
           path: dist/*.tar.gz
 
       - name: Generate metadata
@@ -114,7 +114,7 @@ jobs:
           VERSION=$(uvx pkginfo dist/*.tar.gz | grep "^version:" | cut -d' ' -f2)
           cat << EOF > metadata.json
           {
-            "package": "vapoursynth-fmtconv",
+            "package": "vapoursynth-fmtc",
             "version": "$VERSION",
             "notes": "Available for Windows, Linux, and macOS"
           }
@@ -124,7 +124,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.publish
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: fmtconv-metadata
+          name: fmtc-metadata
           path: metadata.json
 
   upload-release:
@@ -136,8 +136,8 @@ jobs:
     uses: ./.github/workflows/cd-upload-release.yml
     with:
       wheel-pattern: fmtc-wheels-*
-      sdist-name: fmtconv-sdist
-      display-name: vapoursynth-fmtconv
+      sdist-name: fmtc-sdist
+      display-name: vapoursynth-fmtc
 
       # pypi-vapoursynth-fmtc
   trigger-publish:

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 dynamic = ["version"]
-name = "vapoursynth-fmtconv"
+name = "vapoursynth-fmtc"
 description = "Format conversion tools for Vapoursynth and Avisynth+"
 requires-python = ">=3.12"
 readme = "fmtconv/README.md"

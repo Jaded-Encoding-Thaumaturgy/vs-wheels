@@ -20,7 +20,7 @@ members = [
     "vapoursynth-dfttest2-hip",
     "vapoursynth-dfttest2-hiprtc",
     "vapoursynth-dfttest2-nvrtc",
-    "vapoursynth-fmtconv",
+    "vapoursynth-fmtc",
     "vapoursynth-mlrt-migx",
     "vapoursynth-mlrt-ncnn",
     "vapoursynth-mlrt-ort",
@@ -1329,7 +1329,7 @@ dependencies = [
 requires-dist = [{ name = "vapoursynth", specifier = ">=75" }]
 
 [[package]]
-name = "vapoursynth-fmtconv"
+name = "vapoursynth-fmtc"
 source = { editable = "fmtc" }
 dependencies = [
     { name = "vapoursynth" },
