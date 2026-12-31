@@ -22,6 +22,14 @@ on:
         description: Version override (SETUPTOOLS_SCM_PRETEND_VERSION)
         type: string
         required: false
+      repository:
+        description: Package index to publish to
+        type: choice
+        required: true
+        default: testpypi
+        options:
+          - testpypi
+          - pypi
 
 permissions:
   contents: read
@@ -130,3 +138,32 @@ jobs:
       wheel-pattern: fmtc-wheels-*
       sdist-name: fmtconv-sdist
       display-name: vapoursynth-fmtconv
+
+      # pypi-vapoursynth-fmtc
+  trigger-publish:
+    name: Trigger ${{ inputs.repository }} publish
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: [build-wheels, build-sdist]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+
+    steps:
+      - name: Trigger publish workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPOSITORY_URL: ${{ inputs.repository == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
+          REPOSITORY: ${{ inputs.repository }}
+          RUN_ID: ${{ github.run_id }}
+          REF_NAME: ${{ github.ref_name }}
+        run: >-
+          gh workflow run cd-publish.yml
+          -f artifact-pattern="$PACKAGE_NAME"-*
+          -f package=vapoursynth-"$PACKAGE_NAME"
+          -f packages-dir=dist
+          -f repository="$REPOSITORY"
+          -f repository-url="$REPOSITORY_URL"
+          -f run-id="$RUN_ID"
+          --ref "$REF_NAME"
